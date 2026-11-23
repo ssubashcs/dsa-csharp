@@ -1,4 +1,4 @@
-internal class BasicArrays
+internal static class BasicArrays
 {
     internal static void Execute()
     {

@@ -1,4 +1,4 @@
-internal class BasicMaths
+internal static class BasicMaths
 {
     internal static void Execute()
     {
