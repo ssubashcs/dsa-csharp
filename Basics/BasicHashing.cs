@@ -68,4 +68,27 @@ internal static class BasicHashing
 
         return maxElement;
     }
+
+    /// <summary> Approach: Finding the element with the highest frequency using a dictionary to track element counts. </summary>
+    /// <remarks> Pattern: Frequency counting <br/>
+    /// Time: <c>O(n)</c> | Space: <c>O(n)</c> </remarks>
+    private static int HighestFreqElement_Optimal(int[] nums)
+    {
+        Dictionary<int, int> hashDict = new();
+
+        int maxElement = nums[0], maxFreq = 1;
+
+        foreach (int num in nums)
+        {
+            int freq = hashDict[num] = hashDict.GetValueOrDefault(num) + 1;
+
+            if (freq > maxFreq || freq == maxFreq && num < maxElement)
+            {
+                maxFreq = freq;
+                maxElement = num;
+            }
+        }
+
+        return maxElement;
+    }
 }
